@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1A0F0E">
+  <title>Bride to Be — Nadira Puspita Dewi</title>
+  <meta name="description" content="Undangan digital Bride to Be Nadira Puspita Dewi — Rabu, 23 Desember 2026 di La-Maja Coffee & Eatery.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-locked">
+  <!-- Tiny Reusable Butterfly Symbol -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="butterflyShape">
+        <path class="wing wing-left" d="M0 0 C-10 -14, -22 -10, -18 2 C-16 8, -8 8, -3 4 C-8 10, -12 18, -5 19 C0 20, 0 11, 0 5Z" fill="currentColor"/>
+        <path class="wing wing-right" d="M0 0 C10 -14, 22 -10, 18 2 C16 8, 8 8, 3 4 C8 10, 12 18, 5 19 C0 20, 0 11, 0 5Z" fill="currentColor"/>
+        <ellipse cx="0" cy="4" rx="1.1" ry="7.2" fill="#2A1215" opacity="0.68"/>
+        <path d="M-0.4 -3 C-2 -7, -4 -9, -5 -9.5 M0.4 -3 C2 -7, 4 -9, 5 -9.5" stroke="#2A1215" stroke-width="0.6" fill="none" stroke-linecap="round" opacity="0.55"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Centered Mobile-First App Shell -->
+  <div class="app-shell" id="appShell">
+
+    <!-- Global Butterfly Animation Layer (G2) -->
+    <div class="butterfly-layer" aria-hidden="true">
+      <div class="butterfly butterfly-1">
+        <svg viewBox="-24 -16 48 40" width="22" height="18"><use href="#butterflyShape"/></svg>
+      </div>
+      <div class="butterfly butterfly-2">
+        <svg viewBox="-24 -16 48 40" width="16" height="14"><use href="#butterflyShape"/></svg>
+      </div>
+      <div class="butterfly butterfly-3">
+        <svg viewBox="-24 -16 48 40" width="19" height="16"><use href="#butterflyShape"/></svg>
+      </div>
+      <div class="butterfly butterfly-4">
+        <svg viewBox="-24 -16 48 40" width="14" height="12"><use href="#butterflyShape"/></svg>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         PAGE 00 — COVER AMPLOP TERTUTUP (Matches Inspiration #1)
+         ============================================================ -->
+    <section class="cover-overlay" id="coverOverlay" aria-label="Pembuka Undangan">
+      <div class="cover-scrim" aria-hidden="true"></div>
+
+      <div class="cover-content">
+        <p class="eyebrow cover-eyebrow">YOU ARE INVITED</p>
+        <p class="cover-subtitle">Bride to Be</p>
+        <h1 class="script-title cover-name">Nadira Puspita Dewi</h1>
+
+        <!-- Photorealistic Burgundy Lace Envelope + Soft Peach Silk + Gold Wax Seal -->
+        <button type="button" class="envelope-trigger" id="envelopeBtn" aria-label="Ketuk amplop untuk membuka undangan">
+          <div class="envelope-img-wrap">
+            <img
+              src="assets/envelope-lace.png"
+              alt="Amplop undangan renda burgundy dengan wax seal emas"
+              class="envelope-img"
+            >
+            <span class="envelope-sheen" aria-hidden="true"></span>
+          </div>
+        </button>
+
+        <button type="button" class="btn-cover-open" id="openBtn">
+          <span>Buka Undangan</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </button>
+        <p class="cover-hint">Ketuk amplop untuk membuka undangan &amp; musik</p>
+      </div>
+    </section>
+
+    <!-- Main Scrollable Invitation -->
+    <main class="invitation-main" id="invitationMain">
+
+      <!-- ============================================================
+           PAGE 01 — HERO (Matches Inspiration #2 + nadira prewed.jpg)
+           ============================================================ -->
+      <section class="section hero-section" id="hero">
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+          <p class="bismillah-text" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+          <p class="hero-intro">You are invited to</p>
+          <p class="hero-event-label">Bride to Be</p>
+          <h2 class="script-title hero-name">Nadira Puspita Dewi</h2>
+
+          <!-- Glassmorphism Portrait Frame (blends seamlessly with dark floral velvet) -->
+          <div class="glass-photo-wrap">
+            <div class="glass-photo-frame" id="photoFrame">
+              <img
+                src="assets/nadira-hero.jpg"
+                alt="Potret Nadira Puspita Dewi"
+                class="glass-photo-img"
+                id="heroPhoto"
+                loading="eager"
+              >
+              <div class="photo-fallback" id="photoFallback" aria-hidden="true">
+                <span class="fallback-monogram">N</span>
+                <span class="fallback-caption">Bride to Be</span>
+              </div>
+              <div class="photo-vignette" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <a href="#details" class="scroll-cue" id="scrollCue" aria-label="Scroll ke waktu, tempat dan rundown">
+            <span>Scroll untuk lanjut</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PAGE 02 & 03 — WAKTU, TEMPAT & RUNDOWN (Matches Inspiration #3)
+           Dark Damask + Antique Lace Frame + Tilted Polaroid + Scalloped Burgundy Badge
+           ============================================================ -->
+      <section class="section damask-section details-section" id="details">
+        <div class="damask-vignette" aria-hidden="true"></div>
+
+        <!-- Collage: Antique Cream Lace Frame (Rundown) + Overlapping Polaroid -->
+        <div class="editorial-collage reveal">
+          <div class="lace-card-wrap">
+            <img src="assets/lace-frame.png" alt="" class="lace-frame-bg" aria-hidden="true">
+            <div class="lace-card-content">
+              <p class="eyebrow eyebrow-dark">RANGKAIAN ACARA</p>
+              <h2 class="script-heading heading-burgundy">Rundown</h2>
+              <ol class="timeline">
+                <li class="timeline-item reveal-item">
+                  <span class="timeline-dot" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <span class="timeline-time">17.30 – 18.00</span>
+                    <p class="timeline-text">Tiba & merapat ke La-Maja Coffee &amp; Eatery</p>
+                  </div>
+                </li>
+                <li class="timeline-item reveal-item">
+                  <span class="timeline-dot" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <span class="timeline-time">18.00 – 19.00</span>
+                    <p class="timeline-text">Obrolan santai, <em>life update</em>, &amp; <em>quality time</em> bersama</p>
+                  </div>
+                </li>
+                <li class="timeline-item reveal-item">
+                  <span class="timeline-dot" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <span class="timeline-time">19.00 – Selesai</span>
+                    <p class="timeline-text">Sesi foto  &amp;santap hidangan pilihan masing-masing</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Tilted Polaroid Portrait (echoing Inspiration #3) -->
+          <figure class="polaroid-card reveal">
+            <div class="polaroid-photo-box">
+              <img src="assets/nadira-polaroid.jpg" alt="Nadira Puspita Dewi" class="polaroid-img">
+            </div>
+            <figcaption class="polaroid-caption">#BrideToBeNadira</figcaption>
+          </figure>
+        </div>
+
+        <!-- Scalloped Burgundy Date & Venue Badge (echoing Inspiration #3) -->
+        <div class="date-badge-area reveal" id="event">
+          <p class="eyebrow eyebrow-peach">SAVE THE DATE</p>
+          <div class="scallop-badge" role="region" aria-label="Detail Waktu dan Tempat">
+            <div class="scallop-inner">
+              <p class="badge-day">RABU</p>
+              <p class="badge-date-num">23</p>
+              <p class="badge-month">Desember 2026</p>
+
+              <div class="badge-divider" aria-hidden="true">
+                <span></span>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.5 5 5 7.5 10 10-5 2.5-7.5 5-10 10-2.5-5-5-7.5-10-10 5-2.5 7.5-5 10-10z"/></svg>
+                <span></span>
+              </div>
+
+              <p class="badge-time">17.30 WIB – Selesai</p>
+              <p class="badge-venue" id="venueNameDisplay">La-Maja Coffee &amp; Eatery</p>
+
+              <a
+                href="https://share.google/mGjWVrn0MgNS7DOzI"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ivory badge-maps-btn"
+                id="mapsBtn"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Lihat Lokasi</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Soft Ornate Divider -->
+      <div class="section-seam" aria-hidden="true">
+        <span></span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.5 5 5 7.5 10 10-5 2.5-7.5 5-10 10-2.5-5-5-7.5-10-10 5-2.5 7.5-5 10-10z"/></svg>
+        <span></span>
+      </div>
+
+      <!-- ============================================================
+           PAGE 04 — DRESSCODE (Matches Inspiration #4)
+           ============================================================ -->
+      <section class="section damask-section dresscode-section" id="dresscode">
+        <div class="damask-vignette" aria-hidden="true"></div>
+
+        <div class="dresscode-inner reveal">
+          <p class="eyebrow eyebrow-peach">ATTIRE GUIDE</p>
+          <h2 class="script-heading heading-light">Dresscode</h2>
+          <p class="dresscode-desc">
+            Dengan penuh kehangatan, kami mengundangmu mengenakan busana bernuansa burgundy.
+          </p>
+
+          <!-- Generated White Kebaya Line-Art (screen-blended onto dark damask) -->
+          <div class="dress-art-wrap" aria-hidden="true">
+            <img src="assets/dresscode-lineart.jpg" alt="" class="dress-art-img">
+          </div>
+
+          <!-- 4 Arch Swatches — Burgundy Variations Only -->
+          <div class="swatch-grid" role="list" aria-label="Palet warna dresscode burgundy">
+            <div class="swatch-item" role="listitem">
+              <span class="swatch-arch" style="background-color: #6D1A2B;" aria-hidden="true"></span>
+              <span class="swatch-label">Burgundy</span>
+            </div>
+            <div class="swatch-item" role="listitem">
+              <span class="swatch-arch" style="background-color: #4D0F1B;" aria-hidden="true"></span>
+              <span class="swatch-label">Maroon</span>
+            </div>
+            <div class="swatch-item" role="listitem">
+              <span class="swatch-arch" style="background-color: #3B101C;" aria-hidden="true"></span>
+              <span class="swatch-label">Deep Wine</span>
+            </div>
+            <div class="swatch-item" role="listitem">
+              <span class="swatch-arch" style="background-color: #9C6A73;" aria-hidden="true"></span>
+              <span class="swatch-label">Dusty Mauve</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Soft Ornate Divider -->
+      <div class="section-seam" aria-hidden="true">
+        <span></span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.5 5 5 7.5 10 10-5 2.5-7.5 5-10 10-2.5-5-5-7.5-10-10 5-2.5 7.5-5 10-10z"/></svg>
+        <span></span>
+      </div>
+
+      <!-- ============================================================
+           PAGE 05 — RSVP & PRE-ORDER MENU (Matches Inspiration #5)
+           Authentic Rolled Antique Parchment Scroll
+           ============================================================ -->
+      <section class="section damask-section rsvp-section" id="rsvp">
+        <div class="damask-vignette" aria-hidden="true"></div>
+
+        <div class="rsvp-intro reveal">
+          <p class="eyebrow eyebrow-peach">KONFIRMASI KEHADIRAN</p>
+          <p class="rsvp-top-note">Mohon konfirmasi kehadiranmu agar kami dapat menyiapkan tempat terbaik.</p>
+        </div>
+
+        <div class="scroll-frame-wrap reveal">
+          <img src="assets/rsvp-scroll.png" alt="" class="scroll-frame-img" aria-hidden="true">
+
+          <div class="scroll-form-area">
+            <h2 class="script-heading heading-burgundy rsvp-title">RSVP</h2>
+
+            <!-- Form State (05A / 05B / 05C / Errors / Loading) -->
+            <form class="rsvp-form" id="rsvpForm" novalidate>
+              <!-- Required: Nama -->
+              <div class="field-group">
+                <label for="guestName" class="field-label">Nama <span class="required-mark">*</span></label>
+                <input
+                  type="text"
+                  id="guestName"
+                  name="nama"
+                  class="field-input"
+                  placeholder="Masukkan nama lengkapmu"
+                  autocomplete="name"
+                  required
+                >
+                <p class="field-error" id="nameError" role="alert" hidden></p>
+              </div>
+
+              <!-- Required: Toggle Hadir / Tidak Hadir -->
+              <div class="field-group">
+                <span class="field-label" id="attendanceLabel">Apakah kamu dapat hadir? <span class="required-mark">*</span></span>
+                <div class="presence-toggle" role="radiogroup" aria-labelledby="attendanceLabel">
+                  <button type="button" class="toggle-option" role="radio" aria-checked="false" data-value="Hadir">
+                    Hadir
+                  </button>
+                  <button type="button" class="toggle-option" role="radio" aria-checked="false" data-value="Tidak Hadir">
+                    Tidak Hadir
+                  </button>
+                </div>
+                <input type="hidden" id="attendanceInput" name="kehadiran" value="">
+                <p class="field-error" id="attendanceError" role="alert" hidden></p>
+              </div>
+
+              <!-- Conditional Block: ONLY visible when "Hadir" is selected -->
+              <div class="conditional-menu" id="conditionalMenu" aria-hidden="true">
+                <div class="conditional-menu-inner">
+                  <div class="menu-box">
+                    <p class="menu-helper">
+                      Jika ingin memesan lebih dulu, lihat daftar menu di sini:
+                    </p>
+                    <a
+                      href="https://drive.google.com/drive/folders/1jsOeoAqsPX238uTS6fmVijXCavh_sUOZ?usp=drive_link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-outline menu-drive-btn"
+                      id="menuDriveBtn"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="8" y1="13" x2="16" y2="13"/>
+                        <line x1="8" y1="17" x2="13" y2="17"/>
+                      </svg>
+                      <span>Lihat Menu (Google Drive)</span>
+                    </a>
+
+                    <div class="field-group menu-field">
+                      <label for="menuOrder" class="field-label">
+                        Pesanan Menu <span class="optional-tag">(Opsional)</span>
+                      </label>
+                      <textarea
+                        id="menuOrder"
+                        name="menu"
+                        class="field-input field-textarea"
+                        rows="2"
+                        placeholder="pesan sendiri saat sampai"
+                      ></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Network Error Banner -->
+              <div class="form-banner form-banner-error" id="networkErrorBanner" role="alert" hidden>
+                Koneksi sedang terganggu. Coba kirim ulang sebentar lagi.
+              </div>
+
+              <button type="submit" class="btn-primary submit-btn" id="submitBtn">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-text">Kirim Konfirmasi</span>
+              </button>
+            </form>
+
+            <!-- Success State (05-Done-Hadir / 05-Done-TidakHadir) -->
+            <div class="rsvp-success" id="rsvpSuccess" hidden aria-live="polite">
+              <div class="success-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <h3 class="success-title" id="successTitle">Terima Kasih!</h3>
+              <p class="success-message" id="successMessage"></p>
+              <p class="success-meta" id="successMeta" hidden></p>
+              <p class="local-mode-note" id="localModeNote" hidden>
+                Mode uji lokal: data tersimpan sementara di browser karena URL Google Sheets belum dipasang.
+              </p>
+              <button type="button" class="btn-link" id="resetRsvpBtn">Ubah jawaban</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PAGE 06 — PENUTUP / FOOTER
+           ============================================================ -->
+      <footer class="site-footer">
+        <div class="footer-ornament" aria-hidden="true">
+          <span></span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.5 5 5 7.5 10 10-5 2.5-7.5 5-10 10-2.5-5-5-7.5-10-10 5-2.5 7.5-5 10-10z"/></svg>
+          <span></span>
+        </div>
+        <p class="footer-quote">Sampai jumpa di hari spesial Nadira</p>
+        <p class="footer-name">Nadira Puspita Dewi &middot; 23 Desember 2026</p>
+      </footer>
+
+    </main>
+
+    <!-- Global Floating Audio Control (G1) -->
+    <button
+      type="button"
+      class="audio-btn"
+      id="audioToggleBtn"
+      aria-label="Putar atau jeda musik latar"
+      aria-pressed="false"
+      title="Musik Latar"
+      hidden
+    >
+      <svg class="icon-music-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+      <svg class="icon-music-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+        <line x1="3" y1="3" x2="21" y2="21"/>
+      </svg>
+    </button>
+
+  </div>
+
+  <!-- Optional HTML5 Audio Element (plays direct .mp3 link from CONFIG.audioUrl) -->
+  <audio id="bgAudio" loop preload="none"></audio>
+
+  <script src="script.js"></script>
+</body>
+
+<footer class="site-footer">
+        
+        <!-- License & Contact Credit -->
+        <div class="footer-credit">
+          <p class="footer-license">
+            &copy; 2026 Crafted by 
+            <a href="https://github.com/ratuqurratul33" target="_blank" rel="noopener noreferrer">
+              @ratuqurratul33
+            </a>
+          </p>
+          <p class="footer-contact">
+            Contact more: 
+            <a href="mailto:ratuquratul@gmail.com">ratuquratul@gmail.com</a>
+          </p>
+        </div>
+      </footer
+</html>
