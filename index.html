@@ -12,15 +12,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Hasil build Tailwind (npm run build) -->
   <link rel="stylesheet" href="styles.css">
+  <noscript><style>.reveal,.reveal-item{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-locked">
-  <!-- Tiny Reusable Butterfly Symbol -->
-  <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+  <!-- Simbol kupu-kupu reusable. Animasi sayap ditempel di sini (bukan di .butterfly) agar ikut ter-clone oleh <use> -->
+  <svg width="0" height="0" class="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true" focusable="false">
     <defs>
       <g id="butterflyShape">
-        <path class="wing wing-left" d="M0 0 C-10 -14, -22 -10, -18 2 C-16 8, -8 8, -3 4 C-8 10, -12 18, -5 19 C0 20, 0 11, 0 5Z" fill="currentColor"/>
-        <path class="wing wing-right" d="M0 0 C10 -14, 22 -10, 18 2 C16 8, 8 8, 3 4 C8 10, 12 18, 5 19 C0 20, 0 11, 0 5Z" fill="currentColor"/>
+        <path class="animate-flap-left [transform-box:fill-box] origin-right motion-reduce:animate-none" d="M0 0 C-10 -14, -22 -10, -18 2 C-16 8, -8 8, -3 4 C-8 10, -12 18, -5 19 C0 20, 0 11, 0 5Z" fill="currentColor"/>
+        <path class="animate-flap-right [transform-box:fill-box] origin-left motion-reduce:animate-none" d="M0 0 C10 -14, 22 -10, 18 2 C16 8, 8 8, 3 4 C8 10, 12 18, 5 19 C0 20, 0 11, 0 5Z" fill="currentColor"/>
         <ellipse cx="0" cy="4" rx="1.1" ry="7.2" fill="#2A1215" opacity="0.68"/>
         <path d="M-0.4 -3 C-2 -7, -4 -9, -5 -9.5 M0.4 -3 C2 -7, 4 -9, 5 -9.5" stroke="#2A1215" stroke-width="0.6" fill="none" stroke-linecap="round" opacity="0.55"/>
       </g>
@@ -28,93 +30,95 @@
   </svg>
 
   <!-- Centered Mobile-First App Shell -->
-  <div class="app-shell" id="appShell">
+  <div class="relative mx-auto min-h-svh w-full max-w-app overflow-x-hidden bg-espresso shadow-[0_0_80px_rgba(0,0,0,0.65)] min-[480px]:border-x min-[480px]:border-peach/[0.14]" id="appShell">
 
-    <!-- Global Butterfly Animation Layer (G2) -->
-    <div class="butterfly-layer" aria-hidden="true">
-      <div class="butterfly butterfly-1">
-        <svg viewBox="-24 -16 48 40" width="22" height="18"><use href="#butterflyShape"/></svg>
+    <!-- Global Butterfly Layer -->
+    <div class="pointer-events-none fixed left-1/2 top-0 z-[35] h-svh w-full max-w-app -translate-x-1/2 overflow-hidden motion-reduce:hidden" aria-hidden="true">
+      <div class="absolute left-[-26px] top-[18%] animate-fly1 text-[#E9BBA6] opacity-0 will-change-[transform,opacity]">
+        <svg viewBox="-24 -16 48 40" width="22" height="18" class="block overflow-visible drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"><use href="#butterflyShape"/></svg>
       </div>
-      <div class="butterfly butterfly-2">
-        <svg viewBox="-24 -16 48 40" width="16" height="14"><use href="#butterflyShape"/></svg>
+      <div class="absolute right-[-24px] top-[56%] animate-fly2 text-ivory opacity-0 will-change-[transform,opacity]">
+        <svg viewBox="-24 -16 48 40" width="16" height="14" class="block overflow-visible drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"><use href="#butterflyShape"/></svg>
       </div>
-      <div class="butterfly butterfly-3">
-        <svg viewBox="-24 -16 48 40" width="19" height="16"><use href="#butterflyShape"/></svg>
+      <div class="absolute left-[-26px] top-[38%] animate-fly3 text-[#D2B27A] opacity-0 will-change-[transform,opacity]">
+        <svg viewBox="-24 -16 48 40" width="19" height="16" class="block overflow-visible drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"><use href="#butterflyShape"/></svg>
       </div>
-      <div class="butterfly butterfly-4">
-        <svg viewBox="-24 -16 48 40" width="14" height="12"><use href="#butterflyShape"/></svg>
+      <div class="absolute right-[-22px] top-[76%] animate-fly4 text-[#E5C1B0] opacity-0 will-change-[transform,opacity]">
+        <svg viewBox="-24 -16 48 40" width="14" height="12" class="block overflow-visible drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"><use href="#butterflyShape"/></svg>
       </div>
     </div>
 
     <!-- ============================================================
-         PAGE 00 — COVER AMPLOP TERTUTUP (Matches Inspiration #1)
+         PAGE 00 — COVER AMPLOP TERTUTUP
+         State dari script.js: is-opening, is-opened
          ============================================================ -->
-    <section class="cover-overlay" id="coverOverlay" aria-label="Pembuka Undangan">
-      <div class="cover-scrim" aria-hidden="true"></div>
+    <section
+      class="group fixed left-1/2 top-0 z-[60] flex h-svh w-full max-w-app -translate-x-1/2 items-center justify-center overflow-hidden bg-cover-garden bg-cover bg-center px-5 py-8 transition-[opacity,transform,visibility] duration-[780ms] ease-luxury [&.is-opened]:pointer-events-none [&.is-opened]:invisible [&.is-opened]:scale-[1.03] [&.is-opened]:opacity-0"
+      id="coverOverlay" aria-label="Pembuka Undangan">
+      <div class="pointer-events-none absolute inset-0 bg-cover-scrim" aria-hidden="true"></div>
 
-      <div class="cover-content">
-        <p class="eyebrow cover-eyebrow">YOU ARE INVITED</p>
-        <p class="cover-subtitle">Bride to Be</p>
-        <h1 class="script-title cover-name">Nadira Puspita Dewi</h1>
+      <div class="relative z-[5] flex w-full flex-col items-center text-center">
+        <p class="eyebrow mb-1 text-shadow">YOU ARE INVITED</p>
+        <p class="font-serif text-[0.98rem] italic tracking-[0.08em] text-peach-blush text-shadow">Bride to Be</p>
+        <h1 class="script-title mb-5 mt-[0.1rem] text-[clamp(2.15rem,8.2vw,2.55rem)]">Nadira Puspita Dewi</h1>
 
-        <!-- Photorealistic Burgundy Lace Envelope + Soft Peach Silk + Gold Wax Seal -->
-        <button type="button" class="envelope-trigger" id="envelopeBtn" aria-label="Ketuk amplop untuk membuka undangan">
-          <div class="envelope-img-wrap">
+        <button type="button" class="block w-[min(86%,326px)] cursor-pointer border-0 bg-transparent p-0 transition-transform duration-[350ms] ease-luxury hover:-translate-y-1 hover:scale-[1.02]" id="envelopeBtn" aria-label="Ketuk amplop untuk membuka undangan">
+          <div class="relative w-full animate-float motion-reduce:animate-none">
             <img
               src="assets/envelope-lace.png"
               alt="Amplop undangan renda burgundy dengan wax seal emas"
-              class="envelope-img"
+              class="block h-auto w-full drop-shadow-[0_20px_34px_rgba(0,0,0,0.62)] transition duration-[620ms] ease-luxury group-[.is-opening]:-translate-y-2.5 group-[.is-opening]:scale-[1.09] group-[.is-opening]:drop-shadow-[0_28px_46px_rgba(100,14,33,0.5)]"
             >
-            <span class="envelope-sheen" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute inset-x-[14%] inset-y-[12%] rounded-xl bg-[radial-gradient(circle_at_50%_50%,rgba(233,187,166,0.22),transparent_65%)] opacity-0 transition-opacity duration-[450ms] group-[.is-opening]:opacity-100" aria-hidden="true"></span>
           </div>
         </button>
 
-        <button type="button" class="btn-cover-open" id="openBtn">
+        <button type="button" class="btn-cover-open mt-[1.35rem]" id="openBtn">
           <span>Buka Undangan</span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 5l7 7-7 7"/>
           </svg>
         </button>
-        <p class="cover-hint">Ketuk amplop untuk membuka undangan &amp; musik</p>
+        <p class="mt-[0.6rem] text-[0.68rem] text-peach-blush/80 text-shadow-sm">Ketuk amplop untuk membuka undangan &amp; musik</p>
       </div>
     </section>
 
     <!-- Main Scrollable Invitation -->
-    <main class="invitation-main" id="invitationMain">
+    <main id="invitationMain">
 
       <!-- ============================================================
-           PAGE 01 — HERO (Matches Inspiration #2 + nadira prewed.jpg)
+           PAGE 01 — HERO
            ============================================================ -->
-      <section class="section hero-section" id="hero">
-        <div class="hero-scrim" aria-hidden="true"></div>
+      <section class="relative flex min-h-svh items-center justify-center overflow-hidden bg-hero-floral bg-cover bg-center px-5 pb-7 pt-[2.8rem]" id="hero">
+        <div class="pointer-events-none absolute inset-0 bg-hero-scrim" aria-hidden="true"></div>
 
-        <div class="hero-inner">
-          <p class="bismillah-text" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
-          <p class="hero-intro">You are invited to</p>
-          <p class="hero-event-label">Bride to Be</p>
-          <h2 class="script-title hero-name">Nadira Puspita Dewi</h2>
+        <div class="relative z-[4] flex w-full flex-col items-center text-center">
+          <p class="mb-1 font-arab text-[1.06rem] leading-[1.75] text-peach-blush text-shadow" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+          <p class="font-serif text-[0.9rem] tracking-[0.08em] text-ivory/90 text-shadow">You are invited to</p>
+          <p class="font-serif text-[1.04rem] font-semibold italic tracking-[0.1em] text-peach text-shadow">Bride to Be</p>
+          <h2 class="script-title mb-4 mt-[0.08rem] text-[clamp(2.05rem,7.6vw,2.4rem)]">Nadira Puspita Dewi</h2>
 
-          <!-- Glassmorphism Portrait Frame (blends seamlessly with dark floral velvet) -->
-          <div class="glass-photo-wrap">
-            <div class="glass-photo-frame" id="photoFrame">
+          <!-- Glassmorphism Portrait Frame. State: is-fallback (script.js) -->
+          <div class="mb-[1.3rem] flex w-full animate-float-slow justify-center motion-reduce:animate-none">
+            <div class="group relative aspect-[3/4] w-[min(70%,242px)] overflow-hidden rounded-[124px_124px_20px_20px] border border-peach/[0.42] bg-[linear-gradient(160deg,rgba(233,187,166,0.2),rgba(61,8,20,0.18))] p-[7px] shadow-[0_20px_44px_rgba(0,0,0,0.56),inset_0_1px_0_rgba(247,239,230,0.35)] backdrop-blur-lg" id="photoFrame">
               <img
                 src="assets/nadira-hero.jpg"
                 alt="Potret Nadira Puspita Dewi"
-                class="glass-photo-img"
+                class="photo-mask block h-full w-full rounded-[118px_118px_14px_14px] object-cover object-[center_22%] group-[.is-fallback]:hidden"
                 id="heroPhoto"
                 loading="eager"
               >
-              <div class="photo-fallback" id="photoFallback" aria-hidden="true">
-                <span class="fallback-monogram">N</span>
-                <span class="fallback-caption">Bride to Be</span>
+              <div class="absolute inset-[7px] hidden flex-col items-center justify-center rounded-[118px_118px_14px_14px] bg-[radial-gradient(circle_at_50%_40%,rgba(100,14,33,0.6),rgba(20,10,10,0.9))] group-[.is-fallback]:flex" aria-hidden="true">
+                <span class="font-script text-[4rem] leading-none text-peach-blush">N</span>
+                <span class="mt-1 font-serif text-[0.85rem] italic text-peach">Bride to Be</span>
               </div>
-              <div class="photo-vignette" aria-hidden="true"></div>
+              <div class="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(180deg,rgba(233,187,166,0.08)_0%,transparent_25%,transparent_72%,rgba(23,12,11,0.46)_100%)]" aria-hidden="true"></div>
             </div>
           </div>
 
-          <a href="#details" class="scroll-cue" id="scrollCue" aria-label="Scroll ke waktu, tempat dan rundown">
+          <a href="#details" class="inline-flex flex-col items-center gap-[0.22rem] font-serif text-[0.82rem] tracking-[0.08em] text-peach-blush no-underline opacity-90 text-shadow" id="scrollCue" aria-label="Scroll ke waktu, tempat dan rundown">
             <span>Scroll untuk lanjut</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="animate-cue-bounce motion-reduce:animate-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 9l6 6 6-6"/>
             </svg>
           </a>
@@ -122,79 +126,71 @@
       </section>
 
       <!-- ============================================================
-           PAGE 02 & 03 — WAKTU, TEMPAT & RUNDOWN (Matches Inspiration #3)
-           Dark Damask + Antique Lace Frame + Tilted Polaroid + Scalloped Burgundy Badge
+           PAGE 02 & 03 — WAKTU, TEMPAT & RUNDOWN
            ============================================================ -->
-      <section class="section damask-section details-section" id="details">
-        <div class="damask-vignette" aria-hidden="true"></div>
+      <section class="damask-bg relative overflow-hidden px-[1.2rem] pb-12 pt-10" id="details">
+        <div class="pointer-events-none absolute inset-0 bg-vignette" aria-hidden="true"></div>
 
-        <!-- Collage: Antique Cream Lace Frame (Rundown) + Overlapping Polaroid -->
-        <div class="editorial-collage reveal">
-          <div class="lace-card-wrap">
-            <img src="assets/lace-frame.png" alt="" class="lace-frame-bg" aria-hidden="true">
-            <div class="lace-card-content">
-              <p class="eyebrow eyebrow-dark">RANGKAIAN ACARA</p>
-              <h2 class="script-heading heading-burgundy">Rundown</h2>
-              <ol class="timeline">
-                <li class="timeline-item reveal-item">
-                  <span class="timeline-dot" aria-hidden="true"></span>
-                  <div class="timeline-content">
-                    <span class="timeline-time">17.30 – 18.00</span>
-                    <p class="timeline-text">Tiba & merapat ke La-Maja Coffee &amp; Eatery</p>
+        <!-- Collage: Lace Frame (Rundown) + Polaroid -->
+        <div class="reveal relative z-[3] mx-auto max-w-[392px] pb-[7rem]">
+          <div class="relative mr-auto w-[90%] drop-shadow-[0_18px_34px_rgba(0,0,0,0.56)]">
+            <img src="assets/lace-frame.png" alt="" class="block h-auto w-full" aria-hidden="true">
+            <div class="absolute inset-x-[16%] inset-y-[14%] flex flex-col justify-center text-center text-ink">
+              <p class="eyebrow !text-[0.64rem] !tracking-[0.18em] !text-burgundy-soft">RANGKAIAN ACARA</p>
+              <h2 class="script-heading mb-[0.55rem] !text-[clamp(1.48rem,5.4vw,1.72rem)] text-burgundy-deep">Rundown</h2>
+              <ol class="relative mx-auto flex w-full list-none flex-col gap-[0.65rem] text-left before:absolute before:bottom-[6px] before:left-[5px] before:top-[6px] before:w-px before:bg-burgundy/[0.28] before:content-['']">
+                <li class="reveal-item relative pl-5">
+                  <span class="absolute left-px top-1 h-[9px] w-[9px] rounded-full border-[1.5px] border-peach bg-burgundy" aria-hidden="true"></span>
+                  <div>
+                    <span class="mb-[0.12rem] inline-block text-[0.62rem] font-bold tabular-nums tracking-[0.03em] text-burgundy">17.30 – 18.00</span>
+                    <p class="font-serif text-[0.8rem] font-medium leading-[1.3] text-ink">Tiba &amp; merapat ke La-Maja Coffee &amp; Eatery</p>
                   </div>
                 </li>
-                <li class="timeline-item reveal-item">
-                  <span class="timeline-dot" aria-hidden="true"></span>
-                  <div class="timeline-content">
-                    <span class="timeline-time">18.00 – 19.00</span>
-                    <p class="timeline-text">Obrolan santai, <em>life update</em>, &amp; <em>quality time</em> bersama</p>
+                <li class="reveal-item relative pl-5 delay-100">
+                  <span class="absolute left-px top-1 h-[9px] w-[9px] rounded-full border-[1.5px] border-peach bg-burgundy" aria-hidden="true"></span>
+                  <div>
+                    <span class="mb-[0.12rem] inline-block text-[0.62rem] font-bold tabular-nums tracking-[0.03em] text-burgundy">18.00 – 19.00</span>
+                    <p class="font-serif text-[0.8rem] font-medium leading-[1.3] text-ink">Obrolan santai, <em>life update</em>, &amp; <em>quality time</em> bersama</p>
                   </div>
                 </li>
-                <li class="timeline-item reveal-item">
-                  <span class="timeline-dot" aria-hidden="true"></span>
-                  <div class="timeline-content">
-                    <span class="timeline-time">19.00 – Selesai</span>
-                    <p class="timeline-text">Sesi foto  &amp;santap hidangan pilihan masing-masing</p>
+                <li class="reveal-item relative pl-5 delay-200">
+                  <span class="absolute left-px top-1 h-[9px] w-[9px] rounded-full border-[1.5px] border-peach bg-burgundy" aria-hidden="true"></span>
+                  <div>
+                    <span class="mb-[0.12rem] inline-block text-[0.62rem] font-bold tabular-nums tracking-[0.03em] text-burgundy">19.00 – Selesai</span>
+                    <p class="font-serif text-[0.8rem] font-medium leading-[1.3] text-ink">Sesi foto &amp; santap hidangan pilihan masing-masing</p>
                   </div>
                 </li>
               </ol>
             </div>
           </div>
 
-          <!-- Tilted Polaroid Portrait (echoing Inspiration #3) -->
-          <figure class="polaroid-card reveal">
-            <div class="polaroid-photo-box">
-              <img src="assets/nadira-polaroid.jpg" alt="Nadira Puspita Dewi" class="polaroid-img">
-            </div>
-            <figcaption class="polaroid-caption">#BrideToBeNadira</figcaption>
+          <!-- Tilted Polaroid (rotate + reveal kini menyatu berkat transform vars Tailwind) -->
+            <figure class="reveal absolute bottom-6 right-1 z-[5] w-[132px] rotate-[5deg] rounded-[3px] bg-[#F4EDE4] px-[5px] pb-4 pt-[5px] shadow-[0_12px_24px_rgba(0,0,0,0.5)]">              <div class="aspect-[4/5] w-full overflow-hidden bg-espresso">
+              <img src="assets/nadira-polaroid.jpg" alt="Nadira Puspita Dewi" class="block h-full w-full object-cover object-[center_20%]">
+                 </div>
+             <figcaption class="mt-1 text-center font-script text-[0.7rem] leading-none text-burgundy-deep">#BrideToBeNadira</figcaption>
           </figure>
         </div>
 
-        <!-- Scalloped Burgundy Date & Venue Badge (echoing Inspiration #3) -->
-        <div class="date-badge-area reveal" id="event">
-          <p class="eyebrow eyebrow-peach">SAVE THE DATE</p>
-          <div class="scallop-badge" role="region" aria-label="Detail Waktu dan Tempat">
-            <div class="scallop-inner">
-              <p class="badge-day">RABU</p>
-              <p class="badge-date-num">23</p>
-              <p class="badge-month">Desember 2026</p>
+        <!-- Scalloped Burgundy Date & Venue Badge -->
+        <div class="reveal relative z-[4] -mt-4 text-center" id="event">
+          <p class="eyebrow mb-[0.8rem]">SAVE THE DATE</p>
+          <div class="mx-auto max-w-[266px] rounded-[132px_132px_34px_34px] bg-scallop-badge p-2 shadow-[0_18px_36px_rgba(0,0,0,0.52),0_0_0_1px_rgba(233,187,166,0.22)]" role="region" aria-label="Detail Waktu dan Tempat">
+            <div class="rounded-[124px_124px_27px_27px] border border-peach/[0.45] px-[1.1rem] pb-[1.55rem] pt-[1.9rem] text-center text-ivory">
+              <p class="font-serif text-[0.78rem] font-semibold tracking-[0.22em] text-peach">RABU</p>
+              <p class="mb-[0.04rem] mt-[0.1rem] font-serif text-[clamp(2.45rem,9vw,2.85rem)] font-semibold leading-[1.02] text-ivory">23</p>
+              <p class="font-serif text-[1.05rem] italic text-peach-blush">Desember 2026</p>
 
-              <div class="badge-divider" aria-hidden="true">
-                <span></span>
+              <div class="mx-auto my-[0.85rem] flex w-[68%] items-center justify-center gap-2 text-peach" aria-hidden="true">
+                <span class="h-px flex-1 bg-peach/[0.36]"></span>
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.5 5 5 7.5 10 10-5 2.5-7.5 5-10 10-2.5-5-5-7.5-10-10 5-2.5 7.5-5 10-10z"/></svg>
-                <span></span>
+                <span class="h-px flex-1 bg-peach/[0.36]"></span>
               </div>
 
-              <p class="badge-time">17.30 WIB – Selesai</p>
-              <p class="badge-venue" id="venueNameDisplay">La-Maja Coffee &amp; Eatery</p>
+              <p class="text-[0.76rem] font-medium tracking-[0.04em] text-peach-blush">17.30 WIB – Selesai</p>
+              <p class="mt-[0.22rem] font-serif text-[1.1rem] font-semibold leading-[1.25] text-ivory" id="venueNameDisplay">La-Maja Coffee &amp; Eatery</p>
 
-              <a
-                href="https://share.google/mGjWVrn0MgNS7DOzI"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-ivory badge-maps-btn"
-                id="mapsBtn"
-              >
+              <a href="https://share.google/mGjWVrn0MgNS7DOzI" target="_blank" rel="noopener noreferrer" class="btn-ivory mt-4" id="mapsBtn">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                   <circle cx="12" cy="10" r="3"/>
@@ -206,124 +202,100 @@
         </div>
       </section>
 
-      <!-- Soft Ornate Divider -->
-      <div class="section-seam" aria-hidden="true">
-        <span></span>
+      <!-- Divider -->
+      <div class="damask-bg relative z-[4] flex items-center justify-center gap-[0.65rem] px-10 text-peach/60" aria-hidden="true">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-peach/40 to-transparent"></span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.5 5 5 7.5 10 10-5 2.5-7.5 5-10 10-2.5-5-5-7.5-10-10 5-2.5 7.5-5 10-10z"/></svg>
-        <span></span>
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-peach/40 to-transparent"></span>
       </div>
 
       <!-- ============================================================
-           PAGE 04 — DRESSCODE (Matches Inspiration #4)
+           PAGE 04 — DRESSCODE
            ============================================================ -->
-      <section class="section damask-section dresscode-section" id="dresscode">
-        <div class="damask-vignette" aria-hidden="true"></div>
+      <section class="damask-bg relative overflow-hidden px-[1.2rem] pb-[2.9rem] pt-[2.8rem] text-center" id="dresscode">
+        <div class="pointer-events-none absolute inset-0 bg-vignette" aria-hidden="true"></div>
 
-        <div class="dresscode-inner reveal">
-          <p class="eyebrow eyebrow-peach">ATTIRE GUIDE</p>
-          <h2 class="script-heading heading-light">Dresscode</h2>
-          <p class="dresscode-desc">
+        <div class="reveal relative z-[3]">
+          <p class="eyebrow">ATTIRE GUIDE</p>
+          <h2 class="script-heading text-ivory text-shadow-lg">Dresscode</h2>
+          <p class="mx-auto mb-[0.8rem] mt-[0.45rem] max-w-[280px] font-serif text-[0.94rem] leading-[1.48] text-peach-blush/90">
             Dengan penuh kehangatan, kami mengundangmu mengenakan busana bernuansa burgundy.
           </p>
 
-          <!-- Generated White Kebaya Line-Art (screen-blended onto dark damask) -->
-          <div class="dress-art-wrap" aria-hidden="true">
-            <img src="assets/dresscode-lineart.jpg" alt="" class="dress-art-img">
+          <div class="mx-auto mb-5 flex justify-center" aria-hidden="true">
+            <img src="assets/dresscode-lineart.jpg" alt="" class="block h-auto w-[148px] opacity-[0.92] contrast-[1.06] mix-blend-screen">
           </div>
 
-          <!-- 4 Arch Swatches — Burgundy Variations Only -->
-          <div class="swatch-grid" role="list" aria-label="Palet warna dresscode burgundy">
-            <div class="swatch-item" role="listitem">
-              <span class="swatch-arch" style="background-color: #6D1A2B;" aria-hidden="true"></span>
-              <span class="swatch-label">Burgundy</span>
+          <div class="mx-auto grid max-w-[312px] grid-cols-4 gap-[0.6rem]" role="list" aria-label="Palet warna dresscode burgundy">
+            <div class="flex flex-col items-center gap-[0.38rem]" role="listitem">
+              <span class="block h-[54px] w-full rounded-[999px_999px_4px_4px] border border-ivory/25 shadow-[0_8px_16px_rgba(0,0,0,0.38)]" style="background-color:#6D1A2B" aria-hidden="true"></span>
+              <span class="text-[0.62rem] font-medium tracking-[0.02em] text-peach-blush">Burgundy</span>
             </div>
-            <div class="swatch-item" role="listitem">
-              <span class="swatch-arch" style="background-color: #4D0F1B;" aria-hidden="true"></span>
-              <span class="swatch-label">Maroon</span>
+            <div class="flex flex-col items-center gap-[0.38rem]" role="listitem">
+              <span class="block h-[54px] w-full rounded-[999px_999px_4px_4px] border border-ivory/25 shadow-[0_8px_16px_rgba(0,0,0,0.38)]" style="background-color:#4D0F1B" aria-hidden="true"></span>
+              <span class="text-[0.62rem] font-medium tracking-[0.02em] text-peach-blush">Maroon</span>
             </div>
-            <div class="swatch-item" role="listitem">
-              <span class="swatch-arch" style="background-color: #3B101C;" aria-hidden="true"></span>
-              <span class="swatch-label">Deep Wine</span>
+            <div class="flex flex-col items-center gap-[0.38rem]" role="listitem">
+              <span class="block h-[54px] w-full rounded-[999px_999px_4px_4px] border border-ivory/25 shadow-[0_8px_16px_rgba(0,0,0,0.38)]" style="background-color:#3B101C" aria-hidden="true"></span>
+              <span class="text-[0.62rem] font-medium tracking-[0.02em] text-peach-blush">Deep Wine</span>
             </div>
-            <div class="swatch-item" role="listitem">
-              <span class="swatch-arch" style="background-color: #9C6A73;" aria-hidden="true"></span>
-              <span class="swatch-label">Dusty Mauve</span>
+            <div class="flex flex-col items-center gap-[0.38rem]" role="listitem">
+              <span class="block h-[54px] w-full rounded-[999px_999px_4px_4px] border border-ivory/25 shadow-[0_8px_16px_rgba(0,0,0,0.38)]" style="background-color:#9C6A73" aria-hidden="true"></span>
+              <span class="text-[0.62rem] font-medium tracking-[0.02em] text-peach-blush">Dusty Mauve</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Soft Ornate Divider -->
-      <div class="section-seam" aria-hidden="true">
-        <span></span>
+      <!-- Divider -->
+      <div class="damask-bg relative z-[4] flex items-center justify-center gap-[0.65rem] px-10 text-peach/60" aria-hidden="true">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-peach/40 to-transparent"></span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.5 5 5 7.5 10 10-5 2.5-7.5 5-10 10-2.5-5-5-7.5-10-10 5-2.5 7.5-5 10-10z"/></svg>
-        <span></span>
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-peach/40 to-transparent"></span>
       </div>
 
       <!-- ============================================================
-           PAGE 05 — RSVP & PRE-ORDER MENU (Matches Inspiration #5)
-           Authentic Rolled Antique Parchment Scroll
+           PAGE 05 — RSVP & PRE-ORDER MENU
            ============================================================ -->
-      <section class="section damask-section rsvp-section" id="rsvp">
-        <div class="damask-vignette" aria-hidden="true"></div>
+      <section class="damask-bg relative overflow-hidden px-[0.65rem] pb-12 pt-[2.6rem]" id="rsvp">
+        <div class="pointer-events-none absolute inset-0 bg-vignette" aria-hidden="true"></div>
 
-        <div class="rsvp-intro reveal">
-          <p class="eyebrow eyebrow-peach">KONFIRMASI KEHADIRAN</p>
-          <p class="rsvp-top-note">Mohon konfirmasi kehadiranmu agar kami dapat menyiapkan tempat terbaik.</p>
+        <div class="reveal relative z-[3] mx-auto mb-4 max-w-[300px] text-center">
+          <p class="eyebrow">KONFIRMASI KEHADIRAN</p>
+          <p class="mt-[0.3rem] font-serif text-[0.9rem] leading-[1.42] text-peach-blush/90">Mohon konfirmasi kehadiranmu agar kami dapat menyiapkan tempat terbaik.</p>
         </div>
 
-        <div class="scroll-frame-wrap reveal">
-          <img src="assets/rsvp-scroll.png" alt="" class="scroll-frame-img" aria-hidden="true">
+        <div class="reveal relative z-[3] mx-auto w-full max-w-[404px] drop-shadow-[0_20px_38px_rgba(0,0,0,0.54)]">
+          <img src="assets/rsvp-scroll.png" alt="" class="pointer-events-none absolute inset-0 z-0 h-full w-full object-fill" aria-hidden="true">
 
-          <div class="scroll-form-area">
-            <h2 class="script-heading heading-burgundy rsvp-title">RSVP</h2>
+          <div class="relative z-[2] px-[19%] pb-[18%] pt-[19%] text-ink">
+            <h2 class="script-heading mb-[0.7rem] text-center !text-[1.75rem] text-burgundy-deep">RSVP</h2>
 
-            <!-- Form State (05A / 05B / 05C / Errors / Loading) -->
-            <form class="rsvp-form" id="rsvpForm" novalidate>
-              <!-- Required: Nama -->
-              <div class="field-group">
-                <label for="guestName" class="field-label">Nama <span class="required-mark">*</span></label>
-                <input
-                  type="text"
-                  id="guestName"
-                  name="nama"
-                  class="field-input"
-                  placeholder="Masukkan nama lengkapmu"
-                  autocomplete="name"
-                  required
-                >
-                <p class="field-error" id="nameError" role="alert" hidden></p>
+            <form class="flex flex-col gap-[0.78rem]" id="rsvpForm" novalidate>
+              <!-- Nama -->
+              <div class="flex flex-col gap-[0.3rem]">
+                <label for="guestName" class="font-serif text-[0.86rem] font-semibold text-ink">Nama <span class="text-burgundy">*</span></label>
+                <input type="text" id="guestName" name="nama" class="field-input" placeholder="Masukkan nama lengkapmu" autocomplete="name" required>
+                <p class="text-[0.68rem] font-medium text-danger" id="nameError" role="alert" hidden></p>
               </div>
 
-              <!-- Required: Toggle Hadir / Tidak Hadir -->
-              <div class="field-group">
-                <span class="field-label" id="attendanceLabel">Apakah kamu dapat hadir? <span class="required-mark">*</span></span>
-                <div class="presence-toggle" role="radiogroup" aria-labelledby="attendanceLabel">
-                  <button type="button" class="toggle-option" role="radio" aria-checked="false" data-value="Hadir">
-                    Hadir
-                  </button>
-                  <button type="button" class="toggle-option" role="radio" aria-checked="false" data-value="Tidak Hadir">
-                    Tidak Hadir
-                  </button>
+              <!-- Hadir / Tidak Hadir -->
+              <div class="flex flex-col gap-[0.3rem]">
+                <span class="font-serif text-[0.86rem] font-semibold text-ink" id="attendanceLabel">Apakah kamu dapat hadir? <span class="text-burgundy">*</span></span>
+                <div class="presence-toggle grid grid-cols-2 gap-[0.35rem] rounded-full border border-burgundy/20 bg-[rgba(212,182,158,0.42)] p-[3px] [&.is-invalid]:border-danger [&.is-invalid]:shadow-[0_0_0_2px_rgba(155,28,28,0.08)]" role="radiogroup" aria-labelledby="attendanceLabel">
+                  <button type="button" class="toggle-option min-h-[34px] cursor-pointer rounded-full border-0 bg-transparent font-sans text-[0.74rem] font-semibold text-ink transition duration-200 [&.is-selected]:bg-gradient-to-br [&.is-selected]:from-burgundy [&.is-selected]:to-burgundy-deep [&.is-selected]:text-ivory [&.is-selected]:shadow-[0_3px_10px_rgba(61,8,20,0.28)]" role="radio" aria-checked="false" data-value="Hadir">Hadir</button>
+                  <button type="button" class="toggle-option min-h-[34px] cursor-pointer rounded-full border-0 bg-transparent font-sans text-[0.74rem] font-semibold text-ink transition duration-200 [&.is-selected]:bg-gradient-to-br [&.is-selected]:from-burgundy [&.is-selected]:to-burgundy-deep [&.is-selected]:text-ivory [&.is-selected]:shadow-[0_3px_10px_rgba(61,8,20,0.28)]" role="radio" aria-checked="false" data-value="Tidak Hadir">Tidak Hadir</button>
                 </div>
                 <input type="hidden" id="attendanceInput" name="kehadiran" value="">
-                <p class="field-error" id="attendanceError" role="alert" hidden></p>
+                <p class="text-[0.68rem] font-medium text-danger" id="attendanceError" role="alert" hidden></p>
               </div>
 
-              <!-- Conditional Block: ONLY visible when "Hadir" is selected -->
-              <div class="conditional-menu" id="conditionalMenu" aria-hidden="true">
-                <div class="conditional-menu-inner">
-                  <div class="menu-box">
-                    <p class="menu-helper">
-                      Jika ingin memesan lebih dulu, lihat daftar menu di sini:
-                    </p>
-                    <a
-                      href="https://drive.google.com/drive/folders/1jsOeoAqsPX238uTS6fmVijXCavh_sUOZ?usp=drive_link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-outline menu-drive-btn"
-                      id="menuDriveBtn"
-                    >
+              <!-- Menu: hanya tampil saat "Hadir" (state is-open dari script.js; inert saat tertutup) -->
+              <div class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-[360ms] ease-luxury [&.is-open]:grid-rows-[1fr] [&.is-open]:opacity-100" id="conditionalMenu" aria-hidden="true" inert>
+                <div class="overflow-hidden">
+                  <div class="mt-[0.1rem] flex flex-col gap-[0.55rem] rounded-[10px] border border-dashed border-burgundy/[0.32] bg-peach/[0.28] px-[0.68rem] py-[0.72rem]">
+                    <p class="text-center text-[0.68rem] leading-[1.4] text-ink-muted">Jika ingin memesan lebih dulu, lihat daftar menu di sini:</p>
+                    <a href="https://drive.google.com/drive/folders/1jsOeoAqsPX238uTS6fmVijXCavh_sUOZ?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-outline w-full" id="menuDriveBtn">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                         <polyline points="14 2 14 8 20 8"/>
@@ -332,45 +304,35 @@
                       </svg>
                       <span>Lihat Menu (Google Drive)</span>
                     </a>
-
-                    <div class="field-group menu-field">
-                      <label for="menuOrder" class="field-label">
-                        Pesanan Menu <span class="optional-tag">(Opsional)</span>
-                      </label>
-                      <textarea
-                        id="menuOrder"
-                        name="menu"
-                        class="field-input field-textarea"
-                        rows="2"
-                        placeholder="pesan sendiri saat sampai"
-                      ></textarea>
+                    <div class="mt-[0.05rem] flex flex-col gap-[0.3rem]">
+                      <label for="menuOrder" class="font-serif text-[0.86rem] font-semibold text-ink">Pesanan Menu <span class="text-[0.78rem] font-normal text-ink-muted">(Opsional)</span></label>
+                      <textarea id="menuOrder" name="menu" class="field-input min-h-[58px] resize-y leading-[1.4]" rows="2" placeholder="pesan sendiri saat sampai"></textarea>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Network Error Banner -->
-              <div class="form-banner form-banner-error" id="networkErrorBanner" role="alert" hidden>
+              <div class="rounded-lg border border-danger/25 bg-danger/[0.08] px-[0.72rem] py-[0.55rem] text-[0.7rem] font-medium leading-[1.4] text-danger" id="networkErrorBanner" role="alert" hidden>
                 Koneksi sedang terganggu. Coba kirim ulang sebentar lagi.
               </div>
 
-              <button type="submit" class="btn-primary submit-btn" id="submitBtn">
-                <span class="btn-spinner" aria-hidden="true"></span>
+              <button type="submit" class="btn-primary group mt-[0.2rem] w-full" id="submitBtn">
+                <span class="hidden h-[13px] w-[13px] animate-spin rounded-full border-2 border-ivory/40 border-t-ivory group-[.is-loading]:inline-block" aria-hidden="true"></span>
                 <span class="btn-text">Kirim Konfirmasi</span>
               </button>
             </form>
 
-            <!-- Success State (05-Done-Hadir / 05-Done-TidakHadir) -->
-            <div class="rsvp-success" id="rsvpSuccess" hidden aria-live="polite">
-              <div class="success-icon" aria-hidden="true">
+            <!-- Success State -->
+            <div class="flex flex-col items-center gap-[0.45rem] px-[0.1rem] pb-1 pt-2 text-center" id="rsvpSuccess" hidden aria-live="polite">
+              <div class="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-success/[0.28] bg-success/10 text-success" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
               </div>
-              <h3 class="success-title" id="successTitle">Terima Kasih!</h3>
-              <p class="success-message" id="successMessage"></p>
-              <p class="success-meta" id="successMeta" hidden></p>
-              <p class="local-mode-note" id="localModeNote" hidden>
+              <h3 class="font-script text-[1.65rem] font-normal text-burgundy-deep" id="successTitle">Terima Kasih!</h3>
+              <p class="font-serif text-[0.88rem] leading-[1.45] text-ink" id="successMessage"></p>
+              <p class="break-words rounded-lg bg-peach/[0.38] px-[0.7rem] py-[0.32rem] text-[0.7rem] text-burgundy-deep" id="successMeta" hidden></p>
+              <p class="rounded-md bg-burgundy/[0.06] px-[0.55rem] py-[0.35rem] text-[0.63rem] leading-[1.38] text-ink-muted" id="localModeNote" hidden>
                 Mode uji lokal: data tersimpan sementara di browser karena URL Google Sheets belum dipasang.
               </p>
               <button type="button" class="btn-link" id="resetRsvpBtn">Ubah jawaban</button>
@@ -380,36 +342,48 @@
       </section>
 
       <!-- ============================================================
-           PAGE 06 — PENUTUP / FOOTER
+           PAGE 06 — FOOTER (satu footer saja, di dalam <main>/app-shell)
            ============================================================ -->
-      <footer class="site-footer">
-        <div class="footer-ornament" aria-hidden="true">
-          <span></span>
+      <footer class="relative border-t border-peach/[0.16] bg-[#130908] px-5 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-8 text-center text-peach-blush">
+        <div class="mx-auto mb-[0.65rem] flex w-28 items-center justify-center gap-2 text-peach opacity-70" aria-hidden="true">
+          <span class="h-px flex-1 bg-peach/[0.36]"></span>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.5 5 5 7.5 10 10-5 2.5-7.5 5-10 10-2.5-5-5-7.5-10-10 5-2.5 7.5-5 10-10z"/></svg>
-          <span></span>
+          <span class="h-px flex-1 bg-peach/[0.36]"></span>
         </div>
-        <p class="footer-quote">Sampai jumpa di hari spesial Nadira</p>
-        <p class="footer-name">Nadira Puspita Dewi &middot; 23 Desember 2026</p>
+        <p class="font-serif text-[0.98rem] italic text-ivory">Sampai jumpa di hari spesial Nadira</p>
+        <p class="mt-[0.22rem] text-[0.68rem] tracking-[0.1em] text-peach-muted">Nadira Puspita Dewi &middot; 23 Desember 2026</p>
+
+        <!-- License & Contact Credit -->
+        <div class="mx-auto mt-[1.4rem] max-w-[300px] border-t border-ivory/10 pt-[0.9rem] text-[0.72rem] leading-[1.6] tracking-[0.03em] text-peach-blush/[0.65]">
+          <p>
+            &copy; 2026 Crafted by
+            <a href="https://github.com/ratuqurratul33" target="_blank" rel="noopener noreferrer" class="border-b border-dotted border-peach-blush/40 text-peach-blush/90 no-underline transition-colors duration-200 hover:border-white hover:text-white">@ratuqurratul33</a>
+          </p>
+          <p>
+            Contact more:
+            <a href="mailto:ratuquratul@gmail.com" class="border-b border-dotted border-peach-blush/40 text-peach-blush/90 no-underline transition-colors duration-200 hover:border-white hover:text-white">ratuquratul@gmail.com</a>
+          </p>
+        </div>
       </footer>
 
     </main>
 
-    <!-- Global Floating Audio Control (G1) -->
+    <!-- Global Floating Audio Control. State: is-playing / is-paused (script.js) -->
     <button
       type="button"
-      class="audio-btn"
+      class="group fixed bottom-[18px] right-[max(16px,calc(50%_-_215px_+_14px))] z-50 flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full border border-peach/[0.52] bg-burgundy-deep/90 text-ivory shadow-[0_8px_18px_rgba(0,0,0,0.45)] backdrop-blur-sm transition duration-200 hover:scale-[1.06] hover:bg-burgundy [&.is-playing]:animate-spin-slow motion-reduce:[&.is-playing]:animate-none"
       id="audioToggleBtn"
       aria-label="Putar atau jeda musik latar"
       aria-pressed="false"
       title="Musik Latar"
       hidden
     >
-      <svg class="icon-music-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg class="group-[.is-paused]:hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M9 18V5l12-2v13"/>
         <circle cx="6" cy="18" r="3"/>
         <circle cx="18" cy="16" r="3"/>
       </svg>
-      <svg class="icon-music-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg class="hidden group-[.is-paused]:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M9 18V5l12-2v13"/>
         <circle cx="6" cy="18" r="3"/>
         <circle cx="18" cy="16" r="3"/>
@@ -419,26 +393,8 @@
 
   </div>
 
-  <!-- Optional HTML5 Audio Element (plays direct .mp3 link from CONFIG.audioUrl) -->
   <audio id="bgAudio" loop preload="none"></audio>
 
   <script src="script.js"></script>
 </body>
-
-<footer class="site-footer">
-        
-        <!-- License & Contact Credit -->
-        <div class="footer-credit">
-          <p class="footer-license">
-            &copy; 2026 Crafted by 
-            <a href="https://github.com/ratuqurratul33" target="_blank" rel="noopener noreferrer">
-              @ratuqurratul33
-            </a>
-          </p>
-          <p class="footer-contact">
-            Contact more: 
-            <a href="mailto:ratuquratul@gmail.com">ratuquratul@gmail.com</a>
-          </p>
-        </div>
-      </footer
 </html>

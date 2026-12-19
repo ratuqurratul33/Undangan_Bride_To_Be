@@ -12,9 +12,10 @@ const CONFIG = {
   // Jika dibiarkan kosong, sistem otomatis memutar melodi instrumental lembut bawaan browser.
   audioUrl: "",
 
-  // Tempel URL Web App Google Apps Script di sini agar RSVP masuk langsung ke Google Sheets.
-  // Panduan setup 2 menit ada di file GOOGLE_SHEETS_SETUP.md.
-  rsvpEndpoint: ""
+  // Tempel URL Web App Google Apps Script (berakhiran /exec) di antara tanda kutip.
+  // Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
+  // Panduan langkah demi langkah: GOOGLE_SHEETS_SETUP.md
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbzhPem4o_3As_UDy0cl3PGvEksuO9g-9mUmD6FZq1xW2NRCNOG9yUZ8iuwHEsWI2pI/exec"
 };
 
 /* ============================================================
@@ -317,6 +318,8 @@ function setAttendance(value) {
   const showMenu = value === "Hadir";
   conditionalMenu.classList.toggle("is-open", showMenu);
   conditionalMenu.setAttribute("aria-hidden", String(!showMenu));
+  // inert: link & textarea di dalam menu tidak bisa difokus lewat Tab saat tertutup
+  conditionalMenu.toggleAttribute("inert", !showMenu);
 }
 
 function clearNameError() {
@@ -346,7 +349,9 @@ async function submitToGoogleSheets(payload) {
   const endpoint = (CONFIG.rsvpEndpoint || "").trim();
 
   if (!endpoint) {
-    // Smooth local test mode when Sheets URL is not yet pasted
+    // Mode uji lokal HANYA di localhost / file://. Di domain publik, jangan pura-pura sukses.
+    const isLocalEnv = ["localhost", "127.0.0.1", "[::1]", ""].includes(location.hostname);
+    if (!isLocalEnv) throw new Error("rsvpEndpoint belum diisi di CONFIG");
     await new Promise((resolve) => setTimeout(resolve, 450));
     saveToLocalFallback(payload);
     return { mode: "local" };
