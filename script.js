@@ -359,7 +359,7 @@ function showSuccessCard(payload, mode) {
     paymentInfo.hidden = !hasMenuOrder;
     if (hasMenuOrder) {
       const waMessage = `Halo, saya ${payload.nama} ingin memesan makanan untuk acara Nadira. Pesanan: ${payload.menu}. Saya akan melakukan pembayaran ke 901020400832 SeaBank a.n. Syifa Azzahra.`;
-      whatsappOrderBtn.href = `https://wa.me/628586039579?text=${encodeURIComponent(waMessage)}`;
+      whatsappOrderBtn.href = `https://wa.me/6285199242679?text=${encodeURIComponent(waMessage)}`;
     }
   } else {
     successTitle.textContent = "Terima Kasih!";
