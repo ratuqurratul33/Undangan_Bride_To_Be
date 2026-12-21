@@ -2,9 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================================
-   BASE — pengganti reset + body + [hidden] dari styles.css lama
-   ============================================================ */
+
 @layer base {
   html {
     @apply scroll-smooth;
@@ -22,15 +20,13 @@
     @apply h-svh overflow-hidden;
   }
 
-  /* Wajib: utilitas display (flex/grid) tidak boleh mengalahkan atribut hidden */
+  
   [hidden] {
     display: none !important;
   }
 }
 
-/* ============================================================
-   COMPONENTS — hanya pola yang dipakai berulang / terlalu panjang
-   ============================================================ */
+
 @layer components {
   .damask-bg {
     @apply bg-espresso bg-damask bg-[length:300px_300px];
@@ -50,7 +46,7 @@
     font-size: clamp(1.75rem, 6.2vw, 2.05rem);
   }
 
-  /* Tombol */
+  
   .btn-primary {
     @apply inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-[0.45rem] rounded-full border-0 bg-gradient-to-br from-burgundy to-burgundy-deep px-[1.35rem] py-[0.56rem] font-sans text-[0.78rem] font-semibold tracking-[0.06em] text-ivory shadow-[0_8px_18px_rgba(61,8,20,0.34)] transition duration-200 ease-luxury;
   }
@@ -86,7 +82,7 @@
     @apply cursor-pointer border-0 bg-transparent px-2 py-[0.3rem] font-sans text-[0.76rem] font-semibold text-burgundy-soft underline underline-offset-[3px];
   }
 
-  /* Input form */
+  
   .field-input {
     @apply min-h-[38px] w-full rounded-lg border border-burgundy/25 bg-[rgba(255,252,248,0.78)] px-[0.72rem] py-[0.48rem] font-sans text-[0.78rem] text-ink outline-none transition duration-200 placeholder:text-[#846A68];
   }
@@ -97,7 +93,7 @@
     @apply border-danger shadow-[0_0_0_2px_rgba(155,28,28,0.08)];
   }
 
-  /* Scroll reveal — state `is-visible` ditambahkan oleh script.js */
+  
   .reveal,
   .reveal-item {
     @apply translate-y-[18px] opacity-0 transition-[opacity,transform] duration-[720ms] ease-luxury motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none;
@@ -108,9 +104,7 @@
   }
 }
 
-/* ============================================================
-   UTILITIES KUSTOM — yang tidak ada di Tailwind bawaan
-   ============================================================ */
+
 @layer utilities {
   .text-shadow-sm {
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);

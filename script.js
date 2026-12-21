@@ -1,31 +1,18 @@
-/* ============================================================
-   CONFIG TERPUSAT — Edit seluruh link & data di sini saja
-   ============================================================ */
+
 const CONFIG = {
   eventDate: "Rabu, 23 Desember 2026",
   venueName: "La-Maja Coffee & Eatery",
   mapsUrl: "https://share.google/mGjWVrn0MgNS7DOzI",
   menuDriveUrl: "https://drive.google.com/drive/folders/1jsOeoAqsPX238uTS6fmVijXCavh_sUOZ?usp=drive_link",
   photoUrl: "assets/nadira-hero.jpg",
-
-  // Tempel direct link file .mp3 online di sini (contoh: "https://domain.com/lagu.mp3").
-  // Jika dibiarkan kosong, sistem otomatis memutar melodi instrumental lembut bawaan browser.
   audioUrl: "",
-
-  // Tempel URL Web App Google Apps Script (berakhiran /exec) di antara tanda kutip.
-  // Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
-  // Panduan langkah demi langkah: GOOGLE_SHEETS_SETUP.md
   rsvpEndpoint: "https://script.google.com/macros/s/AKfycbzhPem4o_3As_UDy0cl3PGvEksuO9g-9mUmD6FZq1xW2NRCNOG9yUZ8iuwHEsWI2pI/exec"
 };
 
-/* ============================================================
-   STORAGE KEY (untuk fallback uji lokal saat rsvpEndpoint kosong)
-   ============================================================ */
+
 const LOCAL_RSVP_KEY = "nadira_btb_rsvp_entries";
 
-/* ============================================================
-   DOM REFERENCES
-   ============================================================ */
+
 const coverOverlay = document.getElementById("coverOverlay");
 const envelopeBtn = document.getElementById("envelopeBtn");
 const openBtn = document.getElementById("openBtn");
@@ -56,12 +43,12 @@ const rsvpSuccess = document.getElementById("rsvpSuccess");
 const successTitle = document.getElementById("successTitle");
 const successMessage = document.getElementById("successMessage");
 const successMeta = document.getElementById("successMeta");
+const paymentInfo = document.getElementById("paymentInfo");
+const whatsappOrderBtn = document.getElementById("whatsappOrderBtn");
 const localModeNote = document.getElementById("localModeNote");
 const resetRsvpBtn = document.getElementById("resetRsvpBtn");
 
-/* ============================================================
-   APPLY CENTRALIZED CONFIG TO DOM
-   ============================================================ */
+
 function applyConfig() {
   if (venueNameDisplay) venueNameDisplay.textContent = CONFIG.venueName;
   if (mapsBtn) mapsBtn.href = CONFIG.mapsUrl;
@@ -69,9 +56,7 @@ function applyConfig() {
   if (heroPhoto && CONFIG.photoUrl) heroPhoto.src = CONFIG.photoUrl;
 }
 
-/* ============================================================
-   PHOTO FALLBACK HANDLER (01-Photo-Fallback)
-   ============================================================ */
+
 function setupPhotoFallback() {
   if (!heroPhoto || !photoFrame) return;
 
@@ -92,22 +77,18 @@ function setupPhotoFallback() {
   }
 }
 
-/* ============================================================
-   AUDIO CONTROLLER (Supports direct .mp3 URL + gentle Web Audio fallback)
-   ============================================================ */
+
 const AudioController = (() => {
   let isPlaying = false;
   let usingMp3 = false;
   let audioCtx = null;
   let melodyTimer = null;
   let noteStep = 0;
-
-  // Romantic soft arpeggio progression in F major (Hz)
   const melody = [
-    349.23, 440.00, 523.25, 659.25, 523.25, 440.00, // Fmaj7
-    329.63, 392.00, 493.88, 587.33, 493.88, 392.00, // Em7
-    293.66, 349.23, 440.00, 523.25, 440.00, 349.23, // Dm7
-    261.63, 329.63, 392.00, 523.25, 392.00, 329.63  // Cmaj7
+    349.23, 440.00, 523.25, 659.25, 523.25, 440.00,
+    329.63, 392.00, 493.88, 587.33, 493.88, 392.00,
+    293.66, 349.23, 440.00, 523.25, 440.00, 349.23,
+    261.63, 329.63, 392.00, 523.25, 392.00, 329.63
   ];
 
   function init() {
@@ -200,7 +181,6 @@ const AudioController = (() => {
         await bgAudio.play();
         isPlaying = true;
       } catch (err) {
-        // Browser blocked autoplay or invalid URL — fail silently without breaking UX
         isPlaying = false;
       }
     } else {
@@ -230,23 +210,15 @@ const AudioController = (() => {
   return { init, play, pause, toggle };
 })();
 
-/* ============================================================
-   COVER ENVELOPE OPENING (00-Cover -> 00-Open -> 01-Hero)
-   ============================================================ */
+
 function setupCover() {
   let hasOpened = false;
 
   const openInvitation = () => {
     if (hasOpened) return;
     hasOpened = true;
-
-    // Trigger flap & wax seal animation
     coverOverlay.classList.add("is-opening");
-
-    // Start music inside user gesture handler
     AudioController.play();
-
-    // Slide cover away & unlock scroll
     setTimeout(() => {
       coverOverlay.classList.add("is-opened");
       document.body.classList.remove("is-locked");
@@ -260,9 +232,7 @@ function setupCover() {
   audioToggleBtn?.addEventListener("click", () => AudioController.toggle());
 }
 
-/* ============================================================
-   SCROLL REVEAL ANIMATIONS
-   ============================================================ */
+
 let revealObserver = null;
 
 function setupScrollReveal() {
@@ -297,9 +267,7 @@ function revealVisibleElements() {
   });
 }
 
-/* ============================================================
-   RSVP & CONDITIONAL MENU (05A / 05B / 05C / Errors / Done)
-   ============================================================ */
+
 function setAttendance(value) {
   attendanceInput.value = value;
 
@@ -308,17 +276,12 @@ function setAttendance(value) {
     btn.classList.toggle("is-selected", selected);
     btn.setAttribute("aria-checked", String(selected));
   });
-
-  // Clear attendance error
   presenceToggleGroup.classList.remove("is-invalid");
   attendanceError.hidden = true;
   attendanceError.textContent = "";
-
-  // Toggle conditional menu block (visible ONLY when "Hadir")
   const showMenu = value === "Hadir";
   conditionalMenu.classList.toggle("is-open", showMenu);
   conditionalMenu.setAttribute("aria-hidden", String(!showMenu));
-  // inert: link & textarea di dalam menu tidak bisa difokus lewat Tab saat tertutup
   conditionalMenu.toggleAttribute("inert", !showMenu);
 }
 
@@ -349,7 +312,6 @@ async function submitToGoogleSheets(payload) {
   const endpoint = (CONFIG.rsvpEndpoint || "").trim();
 
   if (!endpoint) {
-    // Mode uji lokal HANYA di localhost / file://. Di domain publik, jangan pura-pura sukses.
     const isLocalEnv = ["localhost", "127.0.0.1", "[::1]", ""].includes(location.hostname);
     if (!isLocalEnv) throw new Error("rsvpEndpoint belum diisi di CONFIG");
     await new Promise((resolve) => setTimeout(resolve, 450));
@@ -364,9 +326,6 @@ async function submitToGoogleSheets(payload) {
   });
 
   const isAppsScript = endpoint.includes("script.google.com");
-
-  // Google Apps Script Web Apps redirect POST responses without CORS headers on some browsers;
-  // using mode: "no-cors" with URLSearchParams guarantees the row arrives reliably.
   if (isAppsScript) {
     await fetch(endpoint, {
       method: "POST",
@@ -396,10 +355,17 @@ function showSuccessCard(payload, mode) {
     successMessage.textContent = `Terima kasih, ${payload.nama}! Kehadiranmu kami tunggu di ${CONFIG.venueName} pada ${CONFIG.eventDate}.`;
     successMeta.textContent = `Menu: ${payload.menu}`;
     successMeta.hidden = false;
+    const hasMenuOrder = payload.menu && payload.menu !== "pesan sendiri saat sampai";
+    paymentInfo.hidden = !hasMenuOrder;
+    if (hasMenuOrder) {
+      const waMessage = `Halo, saya ${payload.nama} ingin memesan makanan untuk acara Nadira. Pesanan: ${payload.menu}. Saya akan melakukan pembayaran ke 901020400832 SeaBank a.n. Syifa Azzahra.`;
+      whatsappOrderBtn.href = `https://wa.me/628586039579?text=${encodeURIComponent(waMessage)}`;
+    }
   } else {
     successTitle.textContent = "Terima Kasih!";
     successMessage.textContent = `Terima kasih sudah memberi kabar, ${payload.nama}. Doakan kelancaran acara Nadira, ya!`;
     successMeta.hidden = true;
+    paymentInfo.hidden = true;
   }
 
   localModeNote.hidden = mode !== "local";
@@ -472,9 +438,7 @@ function setupRsvpForm() {
   });
 }
 
-/* ============================================================
-   INIT APP
-   ============================================================ */
+
 document.addEventListener("DOMContentLoaded", () => {
   applyConfig();
   setupPhotoFallback();

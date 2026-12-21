@@ -7,17 +7,17 @@
   <title>Bride to Be — Nadira Dwi Puspita</title>
   <meta name="description" content="Undangan digital Bride to Be Nadira Dwi Puspita — Rabu, 23 Desember 2026 di La-Maja Coffee & Eatery.">
 
-  <!-- Google Fonts -->
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Hasil build Tailwind (npm run build) -->
+  
   <link rel="stylesheet" href="styles.css">
   <noscript><style>.reveal,.reveal-item{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-locked">
-  <!-- Simbol kupu-kupu reusable. Animasi sayap ditempel di sini (bukan di .butterfly) agar ikut ter-clone oleh <use> -->
+  
   <svg width="0" height="0" class="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true" focusable="false">
     <defs>
       <g id="butterflyShape">
@@ -29,10 +29,10 @@
     </defs>
   </svg>
 
-  <!-- Centered Mobile-First App Shell -->
+  
   <div class="relative mx-auto min-h-svh w-full max-w-app overflow-x-hidden bg-espresso shadow-[0_0_80px_rgba(0,0,0,0.65)] min-[480px]:border-x min-[480px]:border-peach/[0.14]" id="appShell">
 
-    <!-- Global Butterfly Layer -->
+    
     <div class="pointer-events-none fixed left-1/2 top-0 z-[35] h-svh w-full max-w-app -translate-x-1/2 overflow-hidden motion-reduce:hidden" aria-hidden="true">
       <div class="absolute left-[-26px] top-[18%] animate-fly1 text-[#E9BBA6] opacity-0 will-change-[transform,opacity]">
         <svg viewBox="-24 -16 48 40" width="22" height="18" class="block overflow-visible drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"><use href="#butterflyShape"/></svg>
@@ -48,10 +48,7 @@
       </div>
     </div>
 
-    <!-- ============================================================
-         PAGE 00 — COVER AMPLOP TERTUTUP
-         State dari script.js: is-opening, is-opened
-         ============================================================ -->
+    
     <section
       class="group fixed left-1/2 top-0 z-[60] flex h-svh w-full max-w-app -translate-x-1/2 items-center justify-center overflow-hidden bg-cover-garden bg-cover bg-center px-5 py-8 transition-[opacity,transform,visibility] duration-[780ms] ease-luxury [&.is-opened]:pointer-events-none [&.is-opened]:invisible [&.is-opened]:scale-[1.03] [&.is-opened]:opacity-0"
       id="coverOverlay" aria-label="Pembuka Undangan">
@@ -83,12 +80,10 @@
       </div>
     </section>
 
-    <!-- Main Scrollable Invitation -->
+    
     <main id="invitationMain">
 
-      <!-- ============================================================
-           PAGE 01 — HERO
-           ============================================================ -->
+      
       <section class="relative flex min-h-svh items-center justify-center overflow-hidden bg-hero-floral bg-cover bg-center px-5 pb-7 pt-[2.8rem]" id="hero">
         <div class="pointer-events-none absolute inset-0 bg-hero-scrim" aria-hidden="true"></div>
 
@@ -98,7 +93,7 @@
           <p class="font-serif text-[1.04rem] font-semibold italic tracking-[0.1em] text-peach text-shadow">Bride to Be</p>
           <h2 class="script-title mb-4 mt-[0.08rem] text-[clamp(2.05rem,7.6vw,2.4rem)]">Nadira Dwi Puspita</h2>
 
-          <!-- Glassmorphism Portrait Frame. State: is-fallback (script.js) -->
+          
           <div class="mb-[1.3rem] flex w-full animate-float-slow justify-center motion-reduce:animate-none">
             <div class="group relative aspect-[3/4] w-[min(70%,242px)] overflow-hidden rounded-[124px_124px_20px_20px] border border-peach/[0.42] bg-[linear-gradient(160deg,rgba(233,187,166,0.2),rgba(61,8,20,0.18))] p-[7px] shadow-[0_20px_44px_rgba(0,0,0,0.56),inset_0_1px_0_rgba(247,239,230,0.35)] backdrop-blur-lg" id="photoFrame">
               <img
@@ -125,13 +120,11 @@
         </div>
       </section>
 
-      <!-- ============================================================
-           PAGE 02 & 03 — WAKTU, TEMPAT & RUNDOWN
-           ============================================================ -->
+      
       <section class="damask-bg relative overflow-hidden px-[1.2rem] pb-12 pt-10" id="details">
         <div class="pointer-events-none absolute inset-0 bg-vignette" aria-hidden="true"></div>
 
-        <!-- Collage: Lace Frame (Rundown) + Polaroid -->
+        
         <div class="reveal relative z-[3] mx-auto max-w-[392px] pb-[7rem]">
           <div class="relative mr-auto w-[90%] drop-shadow-[0_18px_34px_rgba(0,0,0,0.56)]">
             <img src="assets/lace-frame.png" alt="" class="block h-auto w-full" aria-hidden="true">
@@ -164,7 +157,7 @@
             </div>
           </div>
 
-          <!-- Tilted Polaroid (rotate + reveal kini menyatu berkat transform vars Tailwind) -->
+          
             <figure class="reveal absolute bottom-6 right-1 z-[5] w-[132px] rotate-[5deg] rounded-[3px] bg-[#F4EDE4] px-[5px] pb-4 pt-[5px] shadow-[0_12px_24px_rgba(0,0,0,0.5)]">              <div class="aspect-[4/5] w-full overflow-hidden bg-espresso">
               <img src="assets/nadira-polaroid.jpg" alt="Nadira Dwi Puspita" class="block h-full w-full object-cover object-[center_20%]">
                  </div>
@@ -172,7 +165,7 @@
           </figure>
         </div>
 
-        <!-- Scalloped Burgundy Date & Venue Badge -->
+        
         <div class="reveal relative z-[4] -mt-4 text-center" id="event">
           <p class="eyebrow mb-[0.8rem]">SAVE THE DATE</p>
           <div class="mx-auto max-w-[266px] rounded-[132px_132px_34px_34px] bg-scallop-badge p-2 shadow-[0_18px_36px_rgba(0,0,0,0.52),0_0_0_1px_rgba(233,187,166,0.22)]" role="region" aria-label="Detail Waktu dan Tempat">
@@ -202,16 +195,14 @@
         </div>
       </section>
 
-      <!-- Divider -->
+      
       <div class="damask-bg relative z-[4] flex items-center justify-center gap-[0.65rem] px-10 text-peach/60" aria-hidden="true">
         <span class="h-px flex-1 bg-gradient-to-r from-transparent via-peach/40 to-transparent"></span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.5 5 5 7.5 10 10-5 2.5-7.5 5-10 10-2.5-5-5-7.5-10-10 5-2.5 7.5-5 10-10z"/></svg>
         <span class="h-px flex-1 bg-gradient-to-r from-transparent via-peach/40 to-transparent"></span>
       </div>
 
-      <!-- ============================================================
-           PAGE 04 — DRESSCODE
-           ============================================================ -->
+      
       <section class="damask-bg relative overflow-hidden px-[1.2rem] pb-[2.9rem] pt-[2.8rem] text-center" id="dresscode">
         <div class="pointer-events-none absolute inset-0 bg-vignette" aria-hidden="true"></div>
 
@@ -247,16 +238,14 @@
         </div>
       </section>
 
-      <!-- Divider -->
+      
       <div class="damask-bg relative z-[4] flex items-center justify-center gap-[0.65rem] px-10 text-peach/60" aria-hidden="true">
         <span class="h-px flex-1 bg-gradient-to-r from-transparent via-peach/40 to-transparent"></span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.5 5 5 7.5 10 10-5 2.5-7.5 5-10 10-2.5-5-5-7.5-10-10 5-2.5 7.5-5 10-10z"/></svg>
         <span class="h-px flex-1 bg-gradient-to-r from-transparent via-peach/40 to-transparent"></span>
       </div>
 
-      <!-- ============================================================
-           PAGE 05 — RSVP & PRE-ORDER MENU
-           ============================================================ -->
+      
       <section class="damask-bg relative overflow-hidden px-[0.65rem] pb-12 pt-[2.6rem]" id="rsvp">
         <div class="pointer-events-none absolute inset-0 bg-vignette" aria-hidden="true"></div>
 
@@ -272,14 +261,14 @@
             <h2 class="script-heading mb-[0.7rem] text-center !text-[1.75rem] text-burgundy-deep">RSVP</h2>
 
             <form class="flex flex-col gap-[0.78rem]" id="rsvpForm" novalidate>
-              <!-- Nama -->
+              
               <div class="flex flex-col gap-[0.3rem]">
                 <label for="guestName" class="font-serif text-[0.86rem] font-semibold text-ink">Nama <span class="text-burgundy">*</span></label>
                 <input type="text" id="guestName" name="nama" class="field-input" placeholder="Masukkan nama lengkapmu" autocomplete="name" required>
                 <p class="text-[0.68rem] font-medium text-danger" id="nameError" role="alert" hidden></p>
               </div>
 
-              <!-- Hadir / Tidak Hadir -->
+              
               <div class="flex flex-col gap-[0.3rem]">
                 <span class="font-serif text-[0.86rem] font-semibold text-ink" id="attendanceLabel">Apakah kamu dapat hadir? <span class="text-burgundy">*</span></span>
                 <div class="presence-toggle grid grid-cols-2 gap-[0.35rem] rounded-full border border-burgundy/20 bg-[rgba(212,182,158,0.42)] p-[3px] [&.is-invalid]:border-danger [&.is-invalid]:shadow-[0_0_0_2px_rgba(155,28,28,0.08)]" role="radiogroup" aria-labelledby="attendanceLabel">
@@ -290,7 +279,7 @@
                 <p class="text-[0.68rem] font-medium text-danger" id="attendanceError" role="alert" hidden></p>
               </div>
 
-              <!-- Menu: hanya tampil saat "Hadir" (state is-open dari script.js; inert saat tertutup) -->
+              
               <div class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-[360ms] ease-luxury [&.is-open]:grid-rows-[1fr] [&.is-open]:opacity-100" id="conditionalMenu" aria-hidden="true" inert>
                 <div class="overflow-hidden">
                   <div class="mt-[0.1rem] flex flex-col gap-[0.55rem] rounded-[10px] border border-dashed border-burgundy/[0.32] bg-peach/[0.28] px-[0.68rem] py-[0.72rem]">
@@ -322,7 +311,7 @@
               </button>
             </form>
 
-            <!-- Success State -->
+            
             <div class="flex flex-col items-center gap-[0.45rem] px-[0.1rem] pb-1 pt-2 text-center" id="rsvpSuccess" hidden aria-live="polite">
               <div class="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-success/[0.28] bg-success/10 text-success" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -332,6 +321,11 @@
               <h3 class="font-script text-[1.65rem] font-normal text-burgundy-deep" id="successTitle">Terima Kasih!</h3>
               <p class="font-serif text-[0.88rem] leading-[1.45] text-ink" id="successMessage"></p>
               <p class="break-words rounded-lg bg-peach/[0.38] px-[0.7rem] py-[0.32rem] text-[0.7rem] text-burgundy-deep" id="successMeta" hidden></p>
+              <div class="rounded-lg border border-burgundy/20 bg-peach/[0.28] px-[0.7rem] py-[0.55rem] text-[0.72rem] leading-[1.45] text-ink" id="paymentInfo" hidden>
+                <p class="font-semibold text-burgundy-deep">Informasi Pembayaran</p>
+                <p>Silakan transfer ke <strong>901020400832</strong> (SeaBank) a.n. <strong>Syifa Azzahra</strong>.</p>
+                <a class="btn-outline mt-2 w-full" id="whatsappOrderBtn" href="#" target="_blank" rel="noopener noreferrer">Konfirmasi Pesanan via WhatsApp</a>
+              </div>
               <p class="rounded-md bg-burgundy/[0.06] px-[0.55rem] py-[0.35rem] text-[0.63rem] leading-[1.38] text-ink-muted" id="localModeNote" hidden>
                 Mode uji lokal: data tersimpan sementara di browser karena URL Google Sheets belum dipasang.
               </p>
@@ -341,9 +335,7 @@
         </div>
       </section>
 
-      <!-- ============================================================
-           PAGE 06 — FOOTER (satu footer saja, di dalam <main>/app-shell)
-           ============================================================ -->
+      
       <footer class="relative border-t border-peach/[0.16] bg-[#130908] px-5 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-8 text-center text-peach-blush">
         <div class="mx-auto mb-[0.65rem] flex w-28 items-center justify-center gap-2 text-peach opacity-70" aria-hidden="true">
           <span class="h-px flex-1 bg-peach/[0.36]"></span>
@@ -353,7 +345,7 @@
         <p class="font-serif text-[0.98rem] italic text-ivory">Sampai jumpa di hari spesial Nadira</p>
         <p class="mt-[0.22rem] text-[0.68rem] tracking-[0.1em] text-peach-muted">Nadira Dwi Puspita &middot; 23 Desember 2026</p>
 
-        <!-- License & Contact Credit -->
+        
         <div class="mx-auto mt-[1.4rem] max-w-[300px] border-t border-ivory/10 pt-[0.9rem] text-[0.72rem] leading-[1.6] tracking-[0.03em] text-peach-blush/[0.65]">
           <p>
             &copy; 2026 Crafted by
@@ -368,7 +360,7 @@
 
     </main>
 
-    <!-- Global Floating Audio Control. State: is-playing / is-paused (script.js) -->
+    
     <button
       type="button"
       class="group fixed bottom-[18px] right-[max(16px,calc(50%_-_215px_+_14px))] z-50 flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full border border-peach/[0.52] bg-burgundy-deep/90 text-ivory shadow-[0_8px_18px_rgba(0,0,0,0.45)] backdrop-blur-sm transition duration-200 hover:scale-[1.06] hover:bg-burgundy [&.is-playing]:animate-spin-slow motion-reduce:[&.is-playing]:animate-none"

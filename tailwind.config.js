@@ -1,4 +1,4 @@
-/** @type {import('tailwindcss').Config} */
+
 module.exports = {
   content: ["./index.html", "./script.js"],
   theme: {
@@ -29,7 +29,7 @@ module.exports = {
       },
       maxWidth: { app: "430px" },
       transitionTimingFunction: { luxury: "cubic-bezier(0.22, 1, 0.36, 1)" },
-      /* Path gambar relatif terhadap styles.css (output di root proyek) */
+      
       backgroundImage: {
         "cover-garden": "url('assets/bg-cover-garden.jpg')",
         "hero-floral": "url('assets/bg-hero-floral.jpg')",
